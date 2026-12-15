@@ -8,23 +8,30 @@
 
 /* Begin PBXBuildFile section */
 		0E74C3C5FC51173D70DD9316 /* TranslatorViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1362456D07AB31D675B60C36 /* TranslatorViewModel.swift */; };
+		0EE785BB078084B6C29BDF24 /* AccountSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F8A26CCFFE5BA16E30055CC /* AccountSection.swift */; };
 		214801F8141C3B95C562BAA3 /* TranslationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A288AF10E927751E837D367E /* TranslationService.swift */; };
 		36B34A9962D41F2049E99E30 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 96904C697847B9EA41F282A4 /* PrivacyInfo.xcprivacy */; };
 		6A8128A95AE5A0988ED26051 /* SpeechRecognitionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3D485C56B970A028B60FA5F /* SpeechRecognitionManager.swift */; };
 		86D00CF2326856B7877C34C4 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB8CA42D7FE6D5B2CEC5C640 /* ContentView.swift */; };
-		D1E2F3A4B5C6D7E8F9A0B1C2 /* PasswordGateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2B1A0F9E8D7C6B5A4F3E2D1 /* PasswordGateView.swift */; };
 		891B490510005D5BC5B7C9DF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A10F82319EBBC0D9EB4A7482 /* Assets.xcassets */; };
 		938F859CB31060FDB9AA8105 /* AudioSessionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0D6C7EC3A07F3D7842DA6F1 /* AudioSessionManager.swift */; };
 		B66AF3A41E1A8CB9C6883FCD /* Pods_EarTranslator.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1A0C67E7FFC8E9CE6C03BC00 /* Pods_EarTranslator.framework */; };
+		BC2D5DC4BB375151D6F22BF3 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C0FCFA963E606E2C075B580 /* AppConfig.swift */; };
+		C481F12788DFFC06DB3C98DB /* RegistrationKit in Frameworks */ = {isa = PBXBuildFile; productRef = E69D70EAAE70569C13EBCD3A /* RegistrationKit */; };
 		C9546F6C9E1013D34D9AB73F /* TTSManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A66EA5744A2649D7BB222F31 /* TTSManager.swift */; };
+		EAB94BBB2C13F728C86B1DC4 /* RegistrationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 014920DA2312BB87B1715086 /* RegistrationView.swift */; };
 		F86E4EBE407930FA988FE43C /* EarTranslatorApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 150A9E2148543410C4A85A75 /* EarTranslatorApp.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		014920DA2312BB87B1715086 /* RegistrationView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RegistrationView.swift; sourceTree = "<group>"; };
+		0C0FCFA963E606E2C075B580 /* AppConfig.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
 		1362456D07AB31D675B60C36 /* TranslatorViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslatorViewModel.swift; sourceTree = "<group>"; };
 		150A9E2148543410C4A85A75 /* EarTranslatorApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EarTranslatorApp.swift; sourceTree = "<group>"; };
 		1A0C67E7FFC8E9CE6C03BC00 /* Pods_EarTranslator.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_EarTranslator.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		28B6BD756D689A16A37FA2F6 /* EarTranslator.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = EarTranslator.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5C57814F60F70D964047B18E /* EarTranslator.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = EarTranslator.entitlements; sourceTree = "<group>"; };
+		5F8A26CCFFE5BA16E30055CC /* AccountSection.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AccountSection.swift; sourceTree = "<group>"; };
 		96904C697847B9EA41F282A4 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		9E07EDB0228E954195655C66 /* Pods-EarTranslator.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-EarTranslator.release.xcconfig"; path = "Target Support Files/Pods-EarTranslator/Pods-EarTranslator.release.xcconfig"; sourceTree = "<group>"; };
 		A10F82319EBBC0D9EB4A7482 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -33,7 +40,6 @@
 		A66EA5744A2649D7BB222F31 /* TTSManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TTSManager.swift; sourceTree = "<group>"; };
 		C919A3463DE6483531885549 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		DFC63D0C6C44F8450D1150AA /* Pods-EarTranslator.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-EarTranslator.debug.xcconfig"; path = "Target Support Files/Pods-EarTranslator/Pods-EarTranslator.debug.xcconfig"; sourceTree = "<group>"; };
-		C2B1A0F9E8D7C6B5A4F3E2D1 /* PasswordGateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordGateView.swift; sourceTree = "<group>"; };
 		EB8CA42D7FE6D5B2CEC5C640 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		F0D6C7EC3A07F3D7842DA6F1 /* AudioSessionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSessionManager.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -44,6 +50,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B66AF3A41E1A8CB9C6883FCD /* Pods_EarTranslator.framework in Frameworks */,
+				C481F12788DFFC06DB3C98DB /* RegistrationKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -74,12 +81,14 @@
 				A10F82319EBBC0D9EB4A7482 /* Assets.xcassets */,
 				EB8CA42D7FE6D5B2CEC5C640 /* ContentView.swift */,
 				150A9E2148543410C4A85A75 /* EarTranslatorApp.swift */,
-				C2B1A0F9E8D7C6B5A4F3E2D1 /* PasswordGateView.swift */,
 				C919A3463DE6483531885549 /* Info.plist */,
 				96904C697847B9EA41F282A4 /* PrivacyInfo.xcprivacy */,
 				A1D543D4D1F3D4C5016F844F /* Managers */,
 				94B863C6AC970AAA0B99F3CE /* Services */,
 				16124EBCF0E3CF3DC4CBE619 /* ViewModels */,
+				0C0FCFA963E606E2C075B580 /* AppConfig.swift */,
+				5C57814F60F70D964047B18E /* EarTranslator.entitlements */,
+				8B4D741C98E20C5A6BF50128 /* Registration */,
 			);
 			path = EarTranslator;
 			sourceTree = "<group>";
@@ -92,6 +101,16 @@
 			);
 			name = Pods;
 			path = Pods;
+			sourceTree = "<group>";
+		};
+		8B4D741C98E20C5A6BF50128 /* Registration */ = {
+			isa = PBXGroup;
+			children = (
+				014920DA2312BB87B1715086 /* RegistrationView.swift */,
+				5F8A26CCFFE5BA16E30055CC /* AccountSection.swift */,
+			);
+			name = Registration;
+			path = Registration;
 			sourceTree = "<group>";
 		};
 		94B863C6AC970AAA0B99F3CE /* Services */ = {
@@ -147,6 +166,9 @@
 			dependencies = (
 			);
 			name = EarTranslator;
+			packageProductDependencies = (
+				E69D70EAAE70569C13EBCD3A /* RegistrationKit */,
+			);
 			productName = EarTranslator;
 			productReference = 28B6BD756D689A16A37FA2F6 /* EarTranslator.app */;
 			productType = "com.apple.product-type.application";
@@ -169,6 +191,9 @@
 			);
 			mainGroup = 2D9272EFF8522839590B09EC;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				CA451B56748F6D1D504E91BC /* XCLocalSwiftPackageReference "RegistrationKit" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 98C3E442C534FC345241AA5F /* Products */;
 			projectDirPath = "";
@@ -258,11 +283,13 @@
 				938F859CB31060FDB9AA8105 /* AudioSessionManager.swift in Sources */,
 				86D00CF2326856B7877C34C4 /* ContentView.swift in Sources */,
 				F86E4EBE407930FA988FE43C /* EarTranslatorApp.swift in Sources */,
-				D1E2F3A4B5C6D7E8F9A0B1C2 /* PasswordGateView.swift in Sources */,
 				6A8128A95AE5A0988ED26051 /* SpeechRecognitionManager.swift in Sources */,
 				C9546F6C9E1013D34D9AB73F /* TTSManager.swift in Sources */,
 				214801F8141C3B95C562BAA3 /* TranslationService.swift in Sources */,
 				0E74C3C5FC51173D70DD9316 /* TranslatorViewModel.swift in Sources */,
+				BC2D5DC4BB375151D6F22BF3 /* AppConfig.swift in Sources */,
+				EAB94BBB2C13F728C86B1DC4 /* RegistrationView.swift in Sources */,
+				0EE785BB078084B6C29BDF24 /* AccountSection.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -337,6 +364,7 @@
 			baseConfigurationReference = 9E07EDB0228E954195655C66 /* Pods-EarTranslator.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = EarTranslator/EarTranslator.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = JRZKVR9C95;
 				INFOPLIST_FILE = EarTranslator/Info.plist;
@@ -413,6 +441,7 @@
 			baseConfigurationReference = DFC63D0C6C44F8450D1150AA /* Pods-EarTranslator.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = EarTranslator/EarTranslator.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				DEVELOPMENT_TEAM = JRZKVR9C95;
 				INFOPLIST_FILE = EarTranslator/Info.plist;
@@ -450,6 +479,20 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		CA451B56748F6D1D504E91BC /* XCLocalSwiftPackageReference "RegistrationKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = RegistrationKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		E69D70EAAE70569C13EBCD3A /* RegistrationKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = RegistrationKit;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 37195F08AAF8ED635A307674 /* Project object */;
 }

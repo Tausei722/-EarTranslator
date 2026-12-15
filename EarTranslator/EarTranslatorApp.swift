@@ -1,16 +1,28 @@
 import SwiftUI
+import RegistrationKit
 
 @main
 struct EarTranslatorApp: App {
-    @AppStorage("isAuthenticated") private var isAuthenticated = false
+    @StateObject private var store = RegistrationStore(
+        defaults: .standard,
+        api: SupabaseRegistrationAPI(
+            baseURL: AppConfig.supabaseURL,
+            anonKey: AppConfig.supabaseAnonKey
+        ),
+        appVersion: AppConfig.appVersion
+    )
 
     var body: some Scene {
         WindowGroup {
-            if isAuthenticated {
-                ContentView()
-            } else {
-                PasswordGateView()
+            Group {
+                if store.shouldShowPrompt {
+                    RegistrationView()
+                } else {
+                    ContentView()
+                }
             }
+            .environmentObject(store)
+            .task { await store.retryPendingUpload() }
         }
     }
 }

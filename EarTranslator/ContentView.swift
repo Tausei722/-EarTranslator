@@ -175,7 +175,6 @@ struct SpeakerPanel: View {
 
 struct SettingsView: View {
     @ObservedObject var vm: TranslatorViewModel
-    @AppStorage("isAuthenticated") private var isAuthenticated = false
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -196,16 +195,7 @@ struct SettingsView: View {
                         .foregroundStyle(.secondary)
                 }
 
-                Section {
-                    Button(role: .destructive) {
-                        dismiss()
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-                            isAuthenticated = false
-                        }
-                    } label: {
-                        Label("ロック", systemImage: "lock.fill")
-                    }
-                }
+                AccountSection()
             }
             .navigationTitle("設定")
             .navigationBarTitleDisplayMode(.inline)
