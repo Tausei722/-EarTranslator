@@ -17,3 +17,6 @@ DerivedData/
 スクリーンショット*.png
 # CocoaPods
 Pods/
+
+# Local secrets
+.env
