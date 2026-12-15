@@ -16,4 +16,35 @@ final class EmailAddressTests: XCTestCase {
             XCTAssertFalse(EmailAddress.isValid(s), s)
         }
     }
+
+    func testRejectsDangerousLeadingCharacters() {
+        for s in ["=a@b.jp", "+a@b.jp", "-a@b.jp", "@a@b.jp"] {
+            XCTAssertFalse(EmailAddress.isValid(s), s)
+        }
+    }
+
+    func testRejectsEmptyDomainLabelAtEdges() {
+        for s in ["a@.jp", "a@b.", "a@."] {
+            XCTAssertFalse(EmailAddress.isValid(s), s)
+        }
+    }
+
+    func testRejectsControlCharacters() {
+        XCTAssertFalse(EmailAddress.isValid("a\u{0007}b@c.jp"))
+        XCTAssertFalse(EmailAddress.isValid("a@b\u{0000}.jp"))
+    }
+
+    func testLengthCountedInUnicodeScalars() {
+        let tail = "@b.jp"
+        XCTAssertTrue(EmailAddress.isValid(String(repeating: "a", count: 254 - tail.count) + tail))
+        XCTAssertFalse(EmailAddress.isValid(String(repeating: "a", count: 255 - tail.count) + tail))
+        // Combining sequence: 1 Character but 2 scalars.
+        let combining = "e\u{0301}"
+        XCTAssertFalse(EmailAddress.isValid(String(repeating: combining, count: (254 - tail.count) / 2 + 1) + tail))
+    }
+
+    func testAcceptsInnerDots() {
+        XCTAssertTrue(EmailAddress.isValid("a@b..jp"))
+        XCTAssertTrue(EmailAddress.isValid("a.b@c.d.jp"))
+    }
 }

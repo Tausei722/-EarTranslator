@@ -1,11 +1,35 @@
 import XCTest
 @testable import RegistrationKit
 
+/// One-shot async gate: `wait()` suspends until `open()` is called.
+actor Gate {
+    private var isOpen = false
+    private var waiters: [CheckedContinuation<Void, Never>] = []
+    private var arrivals = 0
+
+    func wait() async {
+        arrivals += 1
+        if isOpen { return }
+        await withCheckedContinuation { waiters.append($0) }
+    }
+
+    func open() {
+        isOpen = true
+        waiters.forEach { $0.resume() }
+        waiters.removeAll()
+    }
+
+    var arrived: Int { arrivals }
+}
+
 final class FakeRegistrationAPI: RegistrationAPI, @unchecked Sendable {
     private let lock = NSLock()
     private var _registered: [Registration] = []
     private var _unregistered: [(email: String, token: String)] = []
     private var _failNext: Error?
+    var registerGate: Gate?
+    var unregisterGate: Gate?
+    private(set) var events: [String] = []
 
     var registered: [Registration] { lock.withLock { _registered } }
     var unregistered: [(email: String, token: String)] { lock.withLock { _unregistered } }
@@ -23,13 +47,16 @@ final class FakeRegistrationAPI: RegistrationAPI, @unchecked Sendable {
     }
 
     func register(_ registration: Registration) async throws {
+        if let g = registerGate { await g.wait() }
         if let e = takeFailure() { throw e }
-        lock.withLock { _registered.append(registration) }
+        lock.withLock { _registered.append(registration); events.append("register") }
     }
 
     func unregister(email: String, deleteToken: String) async throws {
+        lock.withLock { events.append("unregister-called") }
+        if let g = unregisterGate { await g.wait() }
         if let e = takeFailure() { throw e }
-        lock.withLock { _unregistered.append((email, deleteToken)) }
+        lock.withLock { _unregistered.append((email, deleteToken)); events.append("unregister") }
     }
 }
 
@@ -132,5 +159,55 @@ final class RegistrationStoreTests: XCTestCase {
         XCTAssertNotNil(store.current)
         XCTAssertFalse(store.shouldShowPrompt)
         XCTAssertEqual(api.unregistered.count, 0)
+    }
+
+    private func waitUntilArrived(_ gate: Gate) async {
+        while await gate.arrived == 0 { await Task.yield() }
+    }
+
+    func testDeleteAccountWaitsForInFlightUpload() async throws {
+        let gate = Gate()
+        api.registerGate = gate
+        let s = makeStore(tokens: ["T1"])
+        let registering = Task { await s.register(email: "a@b.jp", source: .manual, appleUserID: nil) }
+        await waitUntilArrived(gate)
+        let deleting = Task { try await s.deleteAccount() }
+        for _ in 0..<20 { await Task.yield() }
+        XCTAssertEqual(api.events, [], "delete must not proceed while upload is in flight")
+        await gate.open()
+        await registering.value
+        try await deleting.value
+        XCTAssertEqual(api.events, ["register", "unregister-called", "unregister"])
+        XCTAssertNil(s.current)
+    }
+
+    func testDeleteAccountDoesNotLogoutIfReRegisteredDuringUnregister() async throws {
+        let s = makeStore(tokens: ["T1", "T2"])
+        await s.register(email: "a@b.jp", source: .manual, appleUserID: nil)
+        let gate = Gate()
+        api.unregisterGate = gate
+        let deleting = Task { try await s.deleteAccount() }
+        await waitUntilArrived(gate)
+        s.logout()
+        await s.register(email: "c@d.jp", source: .manual, appleUserID: nil)
+        await gate.open()
+        try await deleting.value
+        XCTAssertEqual(s.current?.email, "c@d.jp")
+        XCTAssertEqual(s.current?.deleteToken, "T2")
+    }
+
+    func testHTTP400ClearsPendingFlag() async {
+        api.failNext = RegistrationAPIError.httpStatus(400)
+        await store.register(email: "a@b.jp", source: .manual, appleUserID: nil)
+        XCTAssertNotNil(store.current)
+        XCTAssertFalse(defaults.bool(forKey: "registration.pendingUpload"))
+    }
+
+    func testServerErrorsKeepPending() async {
+        for status in [404, 500, 503] {
+            api.failNext = RegistrationAPIError.httpStatus(status)
+            await store.register(email: "a@b.jp", source: .manual, appleUserID: nil)
+            XCTAssertTrue(defaults.bool(forKey: "registration.pendingUpload"), "\(status)")
+        }
     }
 }
