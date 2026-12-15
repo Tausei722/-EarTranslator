@@ -47,7 +47,7 @@ struct AccountSection: View {
             Text("アカウント")
         } footer: {
             if store.current?.source == .apple {
-                Text("Apple との連携は iPhone の設定 > Apple ID > Apple でサインイン から解除できます")
+                Text("Apple との連携は iPhone の 設定 > [ユーザ名] > サインインとセキュリティ > Apple でサインイン から解除できます")
             }
         }
         .sheet(isPresented: $showRegistration) {

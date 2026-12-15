@@ -327,7 +327,7 @@ grant execute on function public.unregister_email(text, text) to anon, authentic
       - 処理中はボタンを無効にして `ProgressView` を出す。
       - 失敗したら「削除できませんでした。通信状況を確認してもう一度お試しください」を表示する。
       - 成功したら設定シートを閉じる。
-    - `source == .apple` のときは、フッターに「Apple との連携は iPhone の設定 > Apple ID > Apple でサインイン から解除できます」と表示する。
+    - `source == .apple` のときは、フッターに「Apple との連携は iPhone の 設定 > [ユーザ名] > サインインとセキュリティ > Apple でサインイン から解除できます」と表示する。
 - [ ] **Step 2: デバイスビルド** → 終了コード 0。
 - [ ] **Step 3: Commit** `git commit -m "Add logout and account deletion to settings"`
 
