@@ -7,7 +7,7 @@ struct EarTranslatorApp: App {
         defaults: .standard,
         api: SupabaseRegistrationAPI(
             baseURL: AppConfig.supabaseURL,
-            anonKey: AppConfig.supabaseAnonKey
+            anonKey: AppConfig.supabasePublishableKey
         ),
         appVersion: AppConfig.appVersion
     )

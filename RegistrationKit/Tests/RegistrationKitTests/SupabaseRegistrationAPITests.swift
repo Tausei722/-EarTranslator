@@ -68,7 +68,7 @@ final class SupabaseRegistrationAPITests: XCTestCase {
         XCTAssertEqual(req.httpMethod, "POST")
         XCTAssertEqual(req.url?.absoluteString, "https://example.supabase.co/rest/v1/rpc/register_email")
         XCTAssertEqual(req.value(forHTTPHeaderField: "apikey"), "ANON")
-        XCTAssertEqual(req.value(forHTTPHeaderField: "Authorization"), "Bearer ANON")
+        XCTAssertNil(req.value(forHTTPHeaderField: "Authorization"))
         XCTAssertEqual(req.value(forHTTPHeaderField: "Content-Type"), "application/json")
         XCTAssertEqual(try jsonBody(), ["p_email": "a@b.jp", "p_source": "apple", "p_apple_user_id": "001.abc", "p_delete_token": "T", "p_app_version": "1.6", "p_platform": "ios"])
     }
@@ -89,7 +89,7 @@ final class SupabaseRegistrationAPITests: XCTestCase {
         XCTAssertEqual(req.httpMethod, "POST")
         XCTAssertEqual(req.url?.absoluteString, "https://example.supabase.co/rest/v1/rpc/unregister_email")
         XCTAssertEqual(req.value(forHTTPHeaderField: "apikey"), "ANON")
-        XCTAssertEqual(req.value(forHTTPHeaderField: "Authorization"), "Bearer ANON")
+        XCTAssertNil(req.value(forHTTPHeaderField: "Authorization"))
         XCTAssertEqual(try jsonBody(), ["p_email": "a@b.jp", "p_delete_token": "T"])
     }
 
