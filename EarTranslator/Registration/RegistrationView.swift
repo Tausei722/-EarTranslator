@@ -68,7 +68,7 @@ struct RegistrationView: View {
                 }
             }
 
-            Text("登録するとお知らせメールの受け取りに同意したものとみなします")
+            Text("登録するとお知らせ（広告・宣伝を含む）メールの受け取りに同意したものとみなします")
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
