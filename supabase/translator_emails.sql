@@ -5,16 +5,17 @@ create table if not exists public.translator_emails (
   id bigint generated always as identity primary key,
   email text not null unique,
   source text not null check (source in ('apple', 'manual')),
-  apple_user_id text check (char_length(apple_user_id) <= 255),
+  apple_user_id text check (char_length(apple_user_id) <= 255 and apple_user_id ~ '^[0-9A-Za-z.]+$'),
   -- 端末ごとの登録解除トークン（同じアドレスを複数端末で登録できるよう配列。最新10件まで）
   delete_tokens text[] not null check (cardinality(delete_tokens) between 1 and 10),
   consented_at timestamptz not null default now(),
-  platform text not null default 'ios' check (char_length(platform) <= 32),
-  app_version text check (char_length(app_version) <= 32),
+  platform text not null default 'ios' check (platform in ('ios', 'android')),
+  app_version text check (char_length(app_version) <= 32 and app_version ~ '^[0-9A-Za-z][0-9A-Za-z.]*$'),
   created_at timestamptz not null default now(),
   -- クライアント検証は回避できるのでDB側でも形を強制する。
   -- 先頭が = + - @ ではない（CSV数式インジェクション対策）、空白・制御文字なし、
-  -- local@domain.tld の形（@ はちょうど1つ、ドメインに . がある）、254文字以内。
+  -- local@domain.tld の形（@ はちょうど1つ、ドメインの先頭・末尾以外に . がある）、254文字（unicode scalar）以内。
+  -- RegistrationKit の EmailAddress.isValid と同じ規則に保つこと。
   constraint translator_emails_email_shape check (
     char_length(email) <= 254
     and email ~ '^[^@[:space:][:cntrl:]=+-][^@[:space:][:cntrl:]]*@[^@[:space:][:cntrl:]]+\.[^@[:space:][:cntrl:]]+$'
@@ -34,7 +35,7 @@ create or replace function public.register_email(
 ) returns void
 language plpgsql
 security definer
-set search_path = public
+set search_path = public, pg_temp
 as $$
 begin
   if p_delete_token is null or char_length(p_delete_token) not between 16 and 64 then
@@ -66,7 +67,7 @@ create or replace function public.unregister_email(p_email text, p_delete_token 
 returns boolean
 language plpgsql
 security definer
-set search_path = public
+set search_path = public, pg_temp
 as $$
 begin
   delete from translator_emails
