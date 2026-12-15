@@ -88,7 +88,7 @@
     - `email`（ユニーク）
     - `source`（'apple' | 'manual'）
     - `apple_user_id`（Apple の場合のみ）
-    - `delete_token`（端末で作るランダム値。登録解除に使う）
+    - `delete_tokens`（`text[]`。端末で作るランダム値。登録解除に使う。最新10件まで）
     - `consented_at`
     - `platform`（'ios'）
     - `app_version`
@@ -97,9 +97,10 @@
   - 読み書きは security definer の RPC 2つに限る。
     - `register_email(email, source, apple_user_id, delete_token, app_version)`:
       - 新しいアドレスなら行を追加する。
-      - 既存のアドレスなら `delete_token` と `consented_at` を上書きする。
-      - こうすることで、ログアウトして再登録した端末から削除できる。
-    - `unregister_email(email, delete_token)`: 両方が一致する行を削除する。
+      - 既存のアドレスなら `delete_tokens` に新しいトークンを追加し（最新10件まで保持）、`consented_at` を更新する。
+      - こうすることで、ログアウトして再登録した端末や、同じアドレスを登録した別の端末からも削除できる。
+      - `delete_token` は長さ16〜64でなければ拒否する。メールアドレスの形（先頭が `=` `+` `-` `@` でない、空白なし、`local@domain.tld`、254文字以内）はDBのCHECK制約でも検証する。
+    - `unregister_email(email, delete_token)`: アドレスが一致し、かつトークンが `delete_tokens` のどれかに一致する行を削除する。
 - 通信: 新しいライブラリは入れない。`URLSession` で PostgREST の RPC を POST する（anon キーを使用）。
 - オフラインや送信失敗のとき: 登録は端末に保留しておき、次回起動時に再送する。利用者には成功扱いで見せる。
 - 端末側の状態（`@AppStorage`）: 登録済みのアドレス、`delete_token`、スキップ済みフラグ、未送信フラグ。
@@ -124,7 +125,7 @@
 
 ## リスク
 - Apple サインインを使うと、審査で「アカウント機能」とみなされる可能性がある。対策として、アカウント削除を設定画面から実行できるようにしておく（5.1.1(v) 対応）。
-- `register_email` は、他人のアドレスを知っていれば `delete_token` を上書きでき、その人の登録を削除できてしまう。
+- `register_email` は、他人のアドレスを知っていれば自分のトークンを追加でき、その人の登録を削除できてしまう。
   - 消えるのはマーケティング名簿の1行だけで、個人情報が漏れることはない。
   - 影響が小さいので許容する。
 - 「非公開」を選んだ人のアドレスは転送用のため、ほかの名簿とは突き合わせられない。
